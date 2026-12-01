@@ -196,7 +196,8 @@ async def ask(body: AskIn, user: User = Depends(current_user), b=Depends(bot)):
     try:
         answer = await ai.ask(user, body.message, media, ctx=ctx)
     except ai.AIUnavailable as e:
-        raise HTTPException(429 if e.code in ("limit", "busy") else 503, e.code) from e
+        code = e.code if users.is_admin(user) or e.code not in ("credits", "quota") else "busy"
+        raise HTTPException(429 if code in ("limit", "busy", "quota", "credits") else 503, code) from e
     actions = [{"id": a["id"], "html": markdown_to_tg(a["summary"])} for a in ctx.pending]
     return {"answer": answer, "html": markdown_to_tg(answer), "actions": actions, "buttons": ctx.buttons}
 

@@ -143,6 +143,11 @@ def _models() -> list[str]:
 RETRYABLE = (429, 500, 503, 504)
 
 
+def _why(status: int) -> str:
+    """credits: the Gemini prepaid balance is used up (402); quota: rate/daily limit (429); busy: Google overloaded."""
+    return {402: "credits", 429: "quota"}.get(status, "busy")
+
+
 def _texts(payload: dict) -> str:
     cands = payload.get("candidates") or []
     if not cands:
@@ -176,7 +181,7 @@ async def _gemini_generate(system: str, turns: list[dict]) -> str:
         # 402 = prepaid credits used up on a billing-enabled project
         if r is not None:
             log.warning("gemini %s: %s", r.status_code, r.text[:300])
-        raise AIUnavailable("busy")
+        raise AIUnavailable(_why(r.status_code if r is not None else 504))
     data = r.json()
     if (data.get("promptFeedback") or {}).get("blockReason"):
         return ""
@@ -255,7 +260,7 @@ async def _gemini_parts(system: str, contents: list[dict], tools: list[dict] | N
             if last_status not in (*RETRYABLE, 404):  # 404: model not available → try the next
                 break
     if last_status in (402, *RETRYABLE):
-        raise AIUnavailable("busy")
+        raise AIUnavailable(_why(last_status))
     raise AIUnavailable("error")
 
 

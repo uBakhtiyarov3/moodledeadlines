@@ -214,6 +214,22 @@ T: dict[str, dict[str, str]] = {
         "ru": "⏳ ИИ сейчас занят. Попробуйте через минуту.",
         "en": "⏳ The AI is busy right now. Try again in a minute.",
     },
+    "ai_credits_admin": {
+        "uz": "### 💳 Gemini krediti tugadi\n\nGoogle AI Studio dagi prepay balans nolga tuşgan (402). AI va agent "
+              "balans töldirilgunça işlamaydi.\n\n- aistudio.google.com → Billing → **Add funds**\n- Keyin bot özi tiklanadi.",
+        "ru": "### 💳 Кредиты Gemini закончились\n\nПредоплаченный баланс в Google AI Studio равен нулю (402). ИИ не работает, "
+              "пока баланс не пополнен.\n\n- aistudio.google.com → Billing → **Add funds**",
+        "en": "### 💳 Gemini credits are used up\n\nThe prepaid balance in Google AI Studio is zero (402). The AI stops until "
+              "it is topped up.\n\n- aistudio.google.com → Billing → **Add funds**",
+    },
+    "ai_quota_admin": {
+        "uz": "### 🚦 Gemini limiti tugadi\n\nGoogle söröv limiti tuşdi (429): daqiqalik yoki kunlik kvota. Bir neça daqiqada "
+              "özi tiklanadi; tez-tez bölsa, admin panel → AI model'ni `gemini-3.8-flash` ga özgartiring yoki kvotani oşiring.",
+        "ru": "### 🚦 Лимит Gemini исчерпан\n\nСработал лимит запросов Google (429). Обычно проходит через несколько минут; "
+              "если часто — смените модель на `gemini-3.8-flash` в админ-панели или увеличьте квоту.",
+        "en": "### 🚦 Gemini rate limit hit\n\nGoogle's request limit was reached (429). It usually clears in a few minutes; "
+              "if it keeps happening, switch the AI model to `gemini-3.8-flash` in the admin panel or raise the quota.",
+    },
     "voice_too_long": {
         "uz": "🎤 Ovozli xabar juda uzun. {n} daqiqagaça bölsin.",
         "ru": "🎤 Голосовое слишком длинное. До {n} минут, пожалуйста.",

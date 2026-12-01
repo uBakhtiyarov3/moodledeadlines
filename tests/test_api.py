@@ -186,7 +186,9 @@ async def test_admin_access_and_features(client, monkeypatch):
     # rate limited by Google → friendly "busy"
     monkeypatch.setattr(ai_mod, "_http", lambda: httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(429))))
     r = await client.post("/api/ai", headers=ha, json={"message": "salom"})
-    assert r.status_code == 429 and r.json()["detail"] == "busy"
+    assert r.status_code == 429 and r.json()["detail"] == "quota"  # the admin sees the real cause
+    r = await client.post("/api/ai", headers=auth(43), json={"message": "salom"})
+    assert r.status_code == 429 and r.json()["detail"] == "busy"  # a student just sees "busy"
     # main model overloaded → falls back to the next model
     tried = []
 

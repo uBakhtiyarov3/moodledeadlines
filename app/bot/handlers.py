@@ -346,7 +346,10 @@ async def _answer_ai(message: Message, user: User, text: str, media: list | None
             message.bot, message.chat.id, ai.ask_stream(user, text, media, ctx=ctx), thinking=t("thinking", user.lang)
         )
     except ai.AIUnavailable as e:
-        await say(message, t(AI_ERRORS.get(e.code, "ai_error"), user.lang))
+        key = AI_ERRORS.get(e.code, "ai_error")
+        if e.code in ("credits", "quota"):  # students just see "busy"; admins see what to fix
+            key = f"ai_{e.code}_admin" if users.is_admin(user) else "ai_busy"
+        await say(message, t(key, user.lang))
         return
     await rich.send(message.bot, message.chat.id, answer.strip() or "…", await buttons_kb(user, ctx.buttons))
     for action in ctx.pending:  # high-impact actions wait for a ✅
